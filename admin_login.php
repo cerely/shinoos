@@ -1,6 +1,7 @@
 <?php
 session_start();
-include "db_connect.php";
+require_once __DIR__ . '/db_connect.php';
+
 
 $error = '';
 $success = '';
@@ -32,7 +33,7 @@ if($_SERVER['REQUEST_METHOD'] == 'POST') {
         if($result->num_rows == 1) {
             $admin = $result->fetch_assoc();
             
-            // Verify password
+            // Compare plaintext password
             if ($password == $admin['password_hash']) {
                 $_SESSION['admin_logged_in'] = true;
                 $_SESSION['admin_id'] = $admin['id'];

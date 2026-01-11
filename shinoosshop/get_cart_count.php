@@ -1,5 +1,5 @@
 <?php
-require_once 'config.php';
+require_once __DIR__ . '/config.php';
 
 $count = 0;
 if(isset($_SESSION['cart'])) {

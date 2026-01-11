@@ -1,9 +1,9 @@
 <?php
 // Database configuration
-define('DB_HOST', 'sql.freedb.tech');
-define('DB_USER', 'freedb_shinoos');
-define('DB_PASS', 'N7JNp?EWdZC$&yS');
-define('DB_NAME', 'freedb_shinoos');
+define('DB_HOST', 'localhost');
+define('DB_USER', 'root');
+define('DB_PASS', '');
+define('DB_NAME', 'shinoos');
 
 // Connect to database
 function getDBConnection() {

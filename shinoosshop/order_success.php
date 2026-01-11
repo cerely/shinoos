@@ -1,5 +1,5 @@
 <?php
-require_once 'config.php';
+require_once __DIR__ . '/config.php';
 
 $orderId = isset($_GET['order_id']) ? intval($_GET['order_id']) : 0;
 

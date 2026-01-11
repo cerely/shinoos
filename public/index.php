@@ -29,10 +29,17 @@
             line-height: 1.6;
         }
 
-        header { background: white; padding: 15px 0; box-shadow: 0 2px 15px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+        header { 
+            background: white; 
+            padding: 15px 0; 
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05); 
+            position: sticky; 
+            top: 0; 
+            z-index: 1000; 
+        }
 
         .header-content {
-            max-width: 1100px;
+            max-width: 1200px;
             margin: 0 auto;
             display: flex;
             justify-content: space-between;
@@ -40,7 +47,11 @@
             padding: 0 20px;
         }
 
-        header h1 { font-family: 'Playfair Display', serif; color: var(--primary); font-size: 1.8rem; }
+        header h1 { 
+            font-family: 'Playfair Display', serif; 
+            color: var(--primary); 
+            font-size: 1.8rem; 
+        }
 
         nav a {
             text-decoration: none;
@@ -68,15 +79,20 @@
             margin-bottom: 40px;
         }
 
-        .hero h2 { font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 10px; }
+        .hero h2 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 3rem; 
+            margin-bottom: 10px; 
+        }
 
         .container {
-            max-width: 1100px;
+            max-width: 1200px;
             margin: 0 auto;
             display: grid;
-            grid-template-columns: 1fr 350px;
+            grid-template-columns: 1fr 380px;
             gap: 30px;
             padding: 20px;
+            align-items: start;
         }
 
         .card {
@@ -88,67 +104,283 @@
             margin-bottom: 30px;
         }
 
-        h2.section-title { font-size: 1.5rem; margin-bottom: 25px; display: flex; align-items: center; gap: 10px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        h2.section-title { 
+            font-size: 1.5rem; 
+            margin-bottom: 25px; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px; 
+            border-bottom: 2px solid #eee; 
+            padding-bottom: 10px; 
+        }
 
-        .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+        .menu-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); 
+            gap: 20px; 
+        }
 
-        .menu-item { background: white; border-radius: 20px; overflow: hidden; transition: 0.3s; border: 1px solid #f0f0f0; }
+        .menu-item { 
+            background: white; 
+            border-radius: 20px; 
+            overflow: hidden; 
+            transition: 0.3s; 
+            border: 1px solid #f0f0f0;
+            display: flex;
+            flex-direction: column;
+        }
 
-        .menu-item:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .menu-item:hover { 
+            transform: translateY(-5px); 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1); 
+        }
 
-        .item-img-container { height: 160px; background: #eee; overflow: hidden; }
+        .item-img-container { 
+            height: 180px; 
+            background: #eee; 
+            overflow: hidden; 
+        }
 
-        .item-img-container img { width: 100%; height: 100%; object-fit: cover; }
+        .item-img-container img { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+        }
 
-        .item-details { padding: 15px; }
+        .item-details { 
+            padding: 18px; 
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
 
-        .item-details h3 { font-size: 1.1rem; margin-bottom: 5px; }
-        .item-description { font-size: 0.8rem; color: #777; margin-bottom: 15px; height: 40px; }
+        .item-details h3 { 
+            font-size: 1.1rem; 
+            margin-bottom: 8px; 
+        }
 
-        .item-footer { display: flex; justify-content: space-between; align-items: center; }
+        .item-description { 
+            font-size: 0.85rem; 
+            color: #777; 
+            margin-bottom: 15px; 
+            line-height: 1.4;
+            flex-grow: 1;
+        }
 
-        .price { color: var(--primary); font-weight: 700; font-size: 1.1rem; }
+        .item-footer { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-top: auto;
+        }
 
-        .quantity-control { display: flex; align-items: center; background: #f8f9fa; border-radius: 50px; padding: 2px 5px; }
+        .price { 
+            color: var(--primary); 
+            font-weight: 700; 
+            font-size: 1.2rem; 
+        }
 
-        .quantity-control button { background: none; border: none; width: 25px; height: 25px; cursor: pointer; color: var(--primary); font-weight: bold; }
+        .quantity-control { 
+            display: flex; 
+            align-items: center; 
+            background: #f8f9fa; 
+            border-radius: 50px; 
+            padding: 4px 8px; 
+        }
 
-        .quantity-control input { width: 30px; border: none; background: none; text-align: center; font-weight: 600; }
+        .quantity-control button { 
+            background: none; 
+            border: none; 
+            width: 28px; 
+            height: 28px; 
+            cursor: pointer; 
+            color: var(--primary); 
+            font-weight: bold; 
+            font-size: 1.1rem;
+            transition: 0.2s;
+        }
 
-        .order-summary { position: sticky; top: 100px; height: fit-content; }
+        .quantity-control button:hover {
+            background: rgba(214, 40, 57, 0.1);
+            border-radius: 50%;
+        }
 
-        .summary-item { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 0.9rem; }
+        .quantity-control input { 
+            width: 35px; 
+            border: none; 
+            background: none; 
+            text-align: center; 
+            font-weight: 600; 
+            font-size: 0.95rem;
+        }
 
-        .total-row { display: flex; justify-content: space-between; margin-top: 15px; padding-top: 15px; border-top: 1px solid #eee; }
+        .order-summary { 
+            position: sticky; 
+            top: 100px; 
+            height: fit-content; 
+        }
 
-        .grand-total { font-weight: 700; font-size: 1.3rem; color: var(--primary); }
+        .summary-item { 
+            display: flex; 
+            justify-content: space-between; 
+            margin-bottom: 12px; 
+            font-size: 0.9rem;
+            padding: 8px 0;
+        }
 
-        .form-group label { font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; display: block; }
+        .total-row { 
+            display: flex; 
+            justify-content: space-between; 
+            margin-top: 15px; 
+            padding-top: 15px; 
+            border-top: 2px solid #eee; 
+            font-size: 0.95rem;
+        }
+
+        .grand-total { 
+            font-weight: 700; 
+            font-size: 1.4rem; 
+            color: var(--primary); 
+        }
+
+        .form-group label { 
+            font-size: 0.9rem; 
+            font-weight: 600; 
+            margin-bottom: 8px; 
+            display: block; 
+            color: var(--text-main);
+        }
 
         .form-group input, .form-group textarea {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #e0e0e0;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
             border-radius: 12px;
             background: #fdfdfd;
             margin-bottom: 15px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
         }
 
         .submit-btn {
             width: 100%;
-            padding: 15px;
+            padding: 16px;
             background: var(--primary);
             color: white;
             border: none;
             border-radius: 15px;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 1.05rem;
             cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
         }
 
-        @media (max-width: 900px) {
-            .container { grid-template-columns: 1fr; }
-            .order-summary { position: static; }
+        .submit-btn:hover:not(:disabled) {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(214, 40, 57, 0.3);
+        }
+
+        .submit-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        footer {
+            background: linear-gradient(135deg, #2d3436 0%, #1e272e 100%); 
+            color: white; 
+            margin-top: 60px; 
+            padding: 40px 20px 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px; 
+            margin: 0 auto; 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 30px; 
+            margin-bottom: 30px;
+        }
+
+        .footer-section h3 {
+            font-family: 'Playfair Display', serif; 
+            color: var(--accent); 
+            margin-bottom: 15px; 
+            font-size: 1.5rem;
+        }
+
+        .footer-section h4 {
+            color: var(--accent); 
+            margin-bottom: 15px; 
+            font-size: 1.1rem;
+        }
+
+        .footer-section p {
+            color: #dfe6e9; 
+            font-size: 0.9rem; 
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            display: flex; 
+            flex-direction: column; 
+            gap: 8px;
+        }
+
+        .footer-links a {
+            color: #dfe6e9; 
+            text-decoration: none; 
+            font-size: 0.9rem; 
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1); 
+            padding-top: 20px; 
+            text-align: center; 
+            color: #b2bec3; 
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 1024px) {
+            .container { 
+                grid-template-columns: 1fr; 
+            }
+            .order-summary { 
+                position: static; 
+            }
+            .menu-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 2rem;
+            }
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 1.4rem;
+            }
+            nav a {
+                margin-left: 15px;
+                font-size: 0.85rem;
+            }
         }
     </style>
 </head>
@@ -172,11 +404,11 @@
     <p>The Heart of Filipino Cooking in Every Bite</p>
 </div>
 
+<form method="post" action="process_order.php" id="orderForm">
+
 <div class="container">
 
-<form method="post" action="process_order.php" id="orderForm" style="display: contents;">
-
-    <!-- DELIVERY DETAILS -->
+    <!-- MAIN CONTENT -->
     <main>
         <div class="card">
             <h2 class="section-title"><i class="fa-solid fa-address-card"></i> Delivery Details</h2>
@@ -213,7 +445,7 @@
                 <!-- ADOBO -->
                 <div class="menu-item">
                     <div class="item-img-container">
-                        <img src="https://images.unsplash.com/photo-1624462966581-bc6d768cbce5?w=500">
+                        <img src="https://images.unsplash.com/photo-1624462966581-bc6d768cbce5?w=500" alt="Chicken Adobo">
                     </div>
 
                     <div class="item-details">
@@ -235,7 +467,7 @@
                 <!-- LUMPIA -->
                 <div class="menu-item">
                     <div class="item-img-container">
-                        <img src="https://images.unsplash.com/photo-1625398407796-82650a8c135f?w=500">
+                        <img src="https://images.unsplash.com/photo-1625398407796-82650a8c135f?w=500" alt="Lumpia Shanghai">
                     </div>
 
                     <div class="item-details">
@@ -257,7 +489,7 @@
                 <!-- KAREKARE -->
                 <div class="menu-item">
                     <div class="item-img-container">
-                        <img src="https://i.pinimg.com/1200x/4f/f0/af/4ff0af958eac09c90793cd91d73bfcb1.jpg">
+                        <img src="https://i.pinimg.com/1200x/4f/f0/af/4ff0af958eac09c90793cd91d73bfcb1.jpg" alt="Kare-Kare">
                     </div>
 
                     <div class="item-details">
@@ -279,7 +511,7 @@
                 <!-- SINIGANG -->
                 <div class="menu-item">
                     <div class="item-img-container">
-                        <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=500">
+                        <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?w=500" alt="Sinigang na Baboy">
                     </div>
 
                     <div class="item-details">
@@ -301,7 +533,7 @@
                 <!-- SISIG -->
                 <div class="menu-item">
                     <div class="item-img-container">
-                        <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=500">
+                        <img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=500" alt="Pork Sisig">
                     </div>
 
                     <div class="item-details">
@@ -323,7 +555,7 @@
                 <!-- PANCIT -->
                 <div class="menu-item">
                     <div class="item-img-container">
-                        <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=500">
+                        <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=500" alt="Pancit Canton">
                     </div>
 
                     <div class="item-details">
@@ -345,7 +577,7 @@
                 <!-- LECHON KAWALI -->
                 <div class="menu-item">
                     <div class="item-img-container">
-                        <img src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=500">
+                        <img src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=500" alt="Lechon Kawali">
                     </div>
 
                     <div class="item-details">
@@ -367,7 +599,7 @@
                 <!-- HALO-HALO -->
                 <div class="menu-item">
                     <div class="item-img-container">
-                        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500">
+                        <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500" alt="Halo-Halo">
                     </div>
 
                     <div class="item-details">
@@ -389,7 +621,7 @@
                 <!-- BANGUS -->
                 <div class="menu-item">
                     <div class="item-img-container">
-                        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500">
+                        <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500" alt="Bangus Belly">
                     </div>
 
                     <div class="item-details">
@@ -447,12 +679,51 @@
         </div>
     </aside>
 
-</form>
-    <footer>
-    <div style="text-align:center;padding:20px;color:#777;font-size:0.9rem;">
-        &copy;<a href="..\shinoosshop\index.php" style="color:#777;text-decoration:none;">Visit Our Shop</a>
-    </footer>
 </div>
+
+</form>
+
+<footer>
+    <div class="footer-content">
+        
+        <div class="footer-section">
+            <h3>Maria's Kitchen</h3>
+            <p>Bringing authentic Filipino flavors to your table with love and tradition since 2020.</p>
+        </div>
+
+        <div class="footer-section">
+            <h4>Quick Links</h4>
+            <div class="footer-links">
+                <a href="index.php">🍽️ Menu</a>
+                <a href="track_order.php">📦 Track Order</a>
+                <a href="../shinoosshop/index.php">🛒 Visit Our Shop</a>
+            </div>
+        </div>
+
+        <div class="footer-section">
+            <h4>Contact Us</h4>
+            <div>
+                <p><i class="fa-solid fa-phone" style="color: var(--accent); margin-right: 8px;"></i> (555) 123-4567</p>
+                <p><i class="fa-solid fa-envelope" style="color: var(--accent); margin-right: 8px;"></i> hello@mariaskitchen.com</p>
+                <p><i class="fa-solid fa-location-dot" style="color: var(--accent); margin-right: 8px;"></i> 123 Flavor Street</p>
+            </div>
+        </div>
+
+        <div class="footer-section">
+            <h4>Hours</h4>
+            <div>
+                <p><strong>Mon - Fri:</strong> 11am - 9pm</p>
+                <p><strong>Sat - Sun:</strong> 10am - 10pm</p>
+                <p style="margin-top: 10px; color: var(--accent);">🎉 Free delivery on orders $20+</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 Maria's Kitchen. All rights reserved. Made with ❤️ and lots of garlic.</p>
+    </div>
+</footer>
 
 <script>
 const prices = {
