@@ -2,6 +2,12 @@
 session_start();
 include "db_connect.php";
 
+// Check database connection
+if(!$dbConnected) {
+    header("Location: index.php?error=db_error");
+    exit();
+}
+
 // Sanitize inputs
 $name = $conn->real_escape_string($_POST['customer_name']);
 $phone = $conn->real_escape_string($_POST['phone']);

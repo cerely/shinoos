@@ -450,7 +450,7 @@
 </form>
     <footer>
     <div style="text-align:center;padding:20px;color:#777;font-size:0.9rem;">
-        &copy;<a href="../shinoosshop/index.ph" style="color:#777;text-decoration:none;">Visit Our Shop</a>
+        &copy;<a href="..\shinoosshop\index.php" style="color:#777;text-decoration:none;">Visit Our Shop</a>
     </footer>
 </div>
 

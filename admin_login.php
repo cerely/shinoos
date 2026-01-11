@@ -18,32 +18,36 @@ if(isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in'] === true)
 
 // Handle login
 if($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $username = $conn->real_escape_string($_POST['username']);
-    $password = $_POST['password'];
-    
-    $stmt = $conn->prepare("SELECT id, username, password_hash FROM admin_users WHERE username = ?");
-    $stmt->bind_param("s", $username);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    
-    if($result->num_rows == 1) {
-        $admin = $result->fetch_assoc();
+    if(!$dbConnected) {
+        $error = $dbError ?? "Database connection error";
+    } else {
+        $username = $conn->real_escape_string($_POST['username']);
+        $password = $_POST['password'];
         
-        // Verify password
-        if ($password == $admin['password_hash']) {
-            $_SESSION['admin_logged_in'] = true;
-            $_SESSION['admin_id'] = $admin['id'];
-            $_SESSION['admin_username'] = $admin['username'];
+        $stmt = $conn->prepare("SELECT id, username, password_hash FROM admin_users WHERE username = ?");
+        $stmt->bind_param("s", $username);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        
+        if($result->num_rows == 1) {
+            $admin = $result->fetch_assoc();
             
-            header("Location: orders_admin.php");
-            exit();
+            // Verify password
+            if ($password == $admin['password_hash']) {
+                $_SESSION['admin_logged_in'] = true;
+                $_SESSION['admin_id'] = $admin['id'];
+                $_SESSION['admin_username'] = $admin['username'];
+                
+                header("Location: orders_admin.php");
+                exit();
+            } else {
+                $error = "Invalid username or password";
+            }
         } else {
             $error = "Invalid username or password";
         }
-    } else {
-        $error = "Invalid username or password";
+        $stmt->close();
     }
-    $stmt->close();
 }
 ?>
 

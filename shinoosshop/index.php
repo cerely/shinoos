@@ -2,14 +2,20 @@
 require_once 'config.php';
 
 $conn = getDBConnection();
+$products = [];
 
 // Get all products with categories
-$sql = "SELECT p.*, c.category_name 
-        FROM products p 
-        LEFT JOIN categories c ON p.category_id = c.category_id 
-        WHERE p.stock_quantity > 0
-        ORDER BY p.created_at DESC";
-$result = $conn->query($sql);
+if($conn) {
+    $sql = "SELECT p.*, c.category_name 
+            FROM products p 
+            LEFT JOIN categories c ON p.category_id = c.category_id 
+            WHERE p.stock_quantity > 0
+            ORDER BY p.created_at DESC";
+    $result = $conn->query($sql);
+    if($result) {
+        $products = $result->fetch_all(MYSQLI_ASSOC);
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -151,22 +157,25 @@ body {
 <div class="container">
     <div class="product-grid">
 
-        <?php while($product = $result->fetch_assoc()): ?>
+        <?php if(empty($products)): ?>
+            <p style="grid-column: 1/-1; text-align: center; padding: 40px;">No products available. Please check back later.</p>
+        <?php else: ?>
+            <?php foreach($products as $product): ?>
 
-        <div class="product-card">
+            <div class="product-card">
 
-            <div class="product-image">
-                <img src="<?php echo $product['image_url'] ?: 'https://via.placeholder.com/500x700'; ?>">
-            </div>
-
-            <div class="product-info">
-                <div class="product-category">
-                    <?php echo htmlspecialchars($product['category_name']); ?>
+                <div class="product-image">
+                    <img src="<?php echo $product['image_url'] ?: 'https://via.placeholder.com/500x700'; ?>">
                 </div>
 
-                <div class="product-name">
-                    <?php echo htmlspecialchars($product['product_name']); ?>
-                </div>
+                <div class="product-info">
+                    <div class="product-category">
+                        <?php echo htmlspecialchars($product['category_name']); ?>
+                    </div>
+
+                    <div class="product-name">
+                        <?php echo htmlspecialchars($product['product_name']); ?>
+                    </div>
 
                 <div class="product-price">
                     ₱<?php echo number_format($product['price'], 2); ?>
@@ -179,7 +188,8 @@ body {
 
         </div>
 
-        <?php endwhile; ?>
+            <?php endforeach; ?>
+        <?php endif; ?>
 
     </div>
 </div>

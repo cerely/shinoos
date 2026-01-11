@@ -6,16 +6,22 @@ if(!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true
 }
 include "db_connect.php";
 
+$dbError = null;
+
 // Handle status update
 if(isset($_POST['update_status'])) {
-    $orderId = intval($_POST['order_id']);
-    $newStatus = $conn->real_escape_string($_POST['status']);
-    $stmt = $conn->prepare("UPDATE orders SET status = ? WHERE id = ?");
-    $stmt->bind_param("si", $newStatus, $orderId);
-    $stmt->execute();
-    $stmt->close();
-    header("Location: orders_admin.php?updated=1");
-    exit();
+    if(!$dbConnected) {
+        $dbError = "Database connection error - cannot update status";
+    } else {
+        $orderId = intval($_POST['order_id']);
+        $newStatus = $conn->real_escape_string($_POST['status']);
+        $stmt = $conn->prepare("UPDATE orders SET status = ? WHERE id = ?");
+        $stmt->bind_param("si", $newStatus, $orderId);
+        $stmt->execute();
+        $stmt->close();
+        header("Location: orders_admin.php?updated=1");
+        exit();
+    }
 }
 
 // Search and filter

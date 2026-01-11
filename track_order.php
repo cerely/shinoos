@@ -6,7 +6,9 @@ $orderData = null;
 $orderItems = [];
 $error = null;
 
-if(isset($_GET['order']) || isset($_SESSION['last_order_id'])) {
+if(!$dbConnected) {
+    $error = $dbError ?? "Database connection error";
+} elseif(isset($_GET['order']) || isset($_SESSION['last_order_id'])) {
     if(isset($_GET['order'])) {
         $orderNumber = $conn->real_escape_string($_GET['order']);
         $stmt = $conn->prepare("SELECT * FROM orders WHERE order_number = ?");

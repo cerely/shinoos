@@ -1,16 +1,25 @@
 <?php
-$databaseUrl = "postgresql://postgres:YOUR_PASSWORD@db.voqbcswxgqtdaozmhvjr.supabase.co:5432/postgres";
+// ========== BASE URL CONFIGURATION ==========
+// Change this based on your deployment environment
+// Local: /biensproject/
+// Production: / (if deployed to root) or /yourappname/
 
-$db = parse_url($databaseUrl);
+define('BASE_URL', '/biensproject/');
+define('SHOP_URL', BASE_URL . 'shinoosshop/');
 
-try {
-    $conn = new PDO(
-        "pgsql:host={$db['host']};port={$db['port']};dbname=" . ltrim($db['path'], '/'),
-        $db['user'],
-        $db['pass'],
-        [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]
-    );
-} catch (PDOException $e) {
-    die($e->getMessage());
+// Database connection
+$host = "sql.freedb.tech";
+$user = "freedb_shinoos";        // default XAMPP user
+$pass = "N7JNp?EWdZC$&yS";            // default XAMPP password (empty)
+$db   = "freedb_shinoos";       // 🔴 CHANGE to your actual database name
+
+$dbConnected = false;
+$conn = new mysqli($host, $user, $pass, $db);
+
+if ($conn->connect_error) {
+    $dbError = "DB connection failed: " . $conn->connect_error;
+    $dbConnected = false;
+} else {
+    $dbConnected = true;
 }
 ?>
